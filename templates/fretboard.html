@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Guitar Atlas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+    <h1>🎸 Guitar Atlas</h1>
+
+    <h3>Interactive Fretboard v0.4</h3>
+
+    <svg
+        width="1200"
+        height="550"
+        viewBox="0 0 1200 550">
+
+        <!-- Strings -->
+
+        {% for string in range(6) %}
+
+        <line
+            x1="80"
+            y1="{{ 80 + string * 70 }}"
+            x2="1130"
+            y2="{{ 80 + string * 70 }}"
+            class="string-line"
+            stroke-width="{{ 6 - string }}" />
+
+        {% endfor %}
+
+        <!-- Nut -->
+
+        <line
+            x1="80"
+            y1="50"
+            x2="80"
+            y2="430"
+            class="nut-line"/>
+
+        <!-- Frets -->
+
+        {% for fret in range(1,16) %}
+
+        <line
+            x1="{{ 80 + fret * 70 }}"
+            y1="50"
+            x2="{{ 80 + fret * 70 }}"
+            y2="430"
+            class="fret-line"/>
+
+        {% endfor %}
+
+        <!-- Fret Numbers -->
+
+        {% for fret in range(16) %}
+
+        <text
+            x="{{ 80 + fret * 70 }}"
+            y="30"
+            text-anchor="middle"
+            class="fret-number">
+
+            {{ fret }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- String Labels -->
+
+        {% for string in range(6) %}
+
+        <text
+            x="20"
+            y="{{ 87 + string * 70 }}"
+            class="string-label">
+
+            {{ ["E","A","D","G","B","E"][string] }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- Position Markers -->
+
+        {% for fret in [3,5,7,9,15] %}
+
+        <circle
+            cx="{{ 80 + ((fret - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+        {% endfor %}
+
+        <!-- Double Marker at 12th Fret -->
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="500"
+            r="10"
+            class="fret-marker"/>
+
+        <!-- Notes -->
+
+        {% for string in fretboard %}
+            {% for note in string %}
+
+            <g onclick="selectNote('{{ note.note }}')">
+
+                <circle
+                    cx="{{ note.x }}"
+                    cy="{{ note.y }}"
+                    r="20"
+                    class="note-circle"
+                    data-note="{{ note.note }}" />
+
+                <text
+                    x="{{ note.x }}"
+                    y="{{ note.y + 6 }}"
+                    text-anchor="middle"
+                    class="note-text">
+
+                    {{ note.note }}
+
+                </text>
+
+            </g>
+
+            {% endfor %}
+        {% endfor %}
+
+    </svg>
+
+    <div id="selected-note">
+
+        Selected Note: None
+
+    </div>
+
+    <script src="{{ url_for('static', filename='fretboard.js') }}"></script>
+
+</body>
+
+</html>

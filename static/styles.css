@@ -1,0 +1,126 @@
+body {
+
+    background: #0f172a;
+
+    color: white;
+
+    font-family: Segoe UI, sans-serif;
+
+    padding: 20px;
+}
+
+svg {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    background: #172554;
+
+    border-radius: 10px;
+
+    padding: 20px;
+}
+
+.string-line {
+
+    stroke: #cbd5e1;
+
+    stroke-width: 3;
+}
+
+.fret-line {
+
+    stroke: #64748b;
+
+    stroke-width: 3;
+}
+
+.fret-number {
+
+    fill: white;
+
+    font-size: 14px;
+}
+
+.note-circle {
+
+    fill: #334155;
+
+    cursor: pointer;
+
+    transition: fill 0.2s;
+}
+
+.note-circle:hover {
+
+    fill: #3b82f6;
+}
+
+.note-text {
+
+    fill: white;
+
+    font-size: 11px;
+
+    pointer-events: none;
+}
+
+#selected-note {
+
+    margin-top: 25px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+}
+
+.string-label {
+
+    fill: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.fret-marker {
+
+    fill: rgba(255,255,255,0.30);
+}
+
+.highlight-note {
+
+    fill: #22c55e !important;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
+.nut-line {
+
+    stroke: #ffffff;
+
+    stroke-width: 10;
+}
+
+.string-label {
+
+    fill: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+.fret-marker {
+
+    fill: rgba(255,255,255,0.35);
+}
+
+.highlight-note {
+
+    fill: #22c55e !important;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
