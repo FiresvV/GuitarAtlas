@@ -16,6 +16,24 @@
 
     <h3>Interactive Fretboard v0.4</h3>
 
+    <div class="scale-display">
+
+        <span class="scale-title">
+            Active Scale:
+        </span>
+
+        {% for note in scale %}
+
+            <span class="scale-note">
+
+                {{ note }}
+
+            </span>
+
+        {% endfor %}
+
+    </div>
+
     <svg
         width="1200"
         height="550"
