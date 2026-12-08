@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}
+Triads | Guitar Atlas
+{% endblock %}
+
+{% block content %}
+
+ <h3>Chords</h3>
+    <div class="scale-display">
+
+    <span class="scale-title">
+
+        {{ selected_root }}
+        {{ chord_type|title }}
+        Chord
+
+    </span>
+
+    {% for note in chord %}
+
+        <span class="
+            {% if note == triad['root'] %}
+                scale-root
+            {% elif note == triad['third'] %}
+                scale-third
+            {% elif note == triad['fifth'] %}
+                scale-fifth
+            {% else %}
+                scale-note
+            {% endif %}
+        ">
+
+            {{ note }}
+
+        </span>
+
+    {% endfor %}
+
+</div>
+
+
+<form class="controls" method="GET">
+
+    <div class="control-group">
+
+        <label for="root">
+
+            Root
+
+        </label>
+
+        <select id="root" name="root">
+
+            {% for note in notes %}
+
+            <option
+                value="{{ note }}"
+                {% if note == selected_root %}selected{% endif %}>
+
+                {{ note }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div class="control-group">
+
+        <label for="chord_type">
+
+            Chord
+
+        </label>
+
+        <select
+            id="chord_type"
+            name="chord_type">
+
+            <option
+                value="major"
+                {% if chord_type == "major" %}selected{% endif %}>
+
+                Major
+
+            </option>
+
+            <option
+                value="minor"
+                {% if chord_type == "minor" %}selected{% endif %}>
+
+                Minor
+
+            </option>
+
+            <option
+                value="diminished"
+                {% if chord_type == "diminished" %}selected{% endif %}>
+
+                Diminished
+
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <button type="submit">
+
+        Show Chord
+
+    </button>
+
+</form>
+
+    <svg
+        width="1200"
+        height="550"
+        viewBox="0 0 1200 550">
+
+        <!-- Strings -->
+
+        {% for string in range(6) %}
+
+        <line
+            x1="80"
+            y1="{{ 80 + string * 70 }}"
+            x2="1130"
+            y2="{{ 80 + string * 70 }}"
+            class="string-line"
+            stroke-width="{{ 6 - string }}" />
+
+        {% endfor %}
+
+        <!-- Nut -->
+
+        <line
+            x1="80"
+            y1="50"
+            x2="80"
+            y2="430"
+            class="nut-line"/>
+
+        <!-- Frets -->
+
+        {% for fret in range(1,16) %}
+
+        <line
+            x1="{{ 80 + fret * 70 }}"
+            y1="50"
+            x2="{{ 80 + fret * 70 }}"
+            y2="430"
+            class="fret-line"/>
+
+        {% endfor %}
+
+        <!-- Fret Numbers -->
+
+        {% for fret in range(16) %}
+
+        <text
+            x="{{ 80 + fret * 70 }}"
+            y="30"
+            text-anchor="middle"
+            class="fret-number">
+
+            {{ fret }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- String Labels -->
+
+        {% for string in range(6) %}
+
+        <text
+            x="20"
+            y="{{ 87 + string * 70 }}"
+            class="string-label">
+
+            {{ ["E","A","D","G","B","E"][string] }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- Position Markers -->
+
+        {% for fret in [3,5,7,9,15] %}
+
+        <circle
+            cx="{{ 80 + ((fret - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+        {% endfor %}
+
+        <!-- Double Marker at 12th Fret -->
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="500"
+            r="10"
+            class="fret-marker"/>
+
+        <!-- Notes -->
+
+        {% for string in fretboard %}
+            {% for note in string %}
+
+            <g onclick="selectNote('{{ note.note }}')">
+
+                <circle
+    cx="{{ note.x }}"
+    cy="{{ note.y }}"
+    r="20"
+
+    class="note-circle
+
+{% if note.note == triad['root'] %}
+root-highlight
+
+{% elif note.note == triad['third'] %}
+third-highlight
+
+{% elif note.note == triad['fifth'] %}
+fifth-highlight
+
+{% elif note.note in chord %}
+scale-highlight
+
+{% endif %}
+"
+
+    data-note="{{ note.note }}" />
+
+                <text
+                    x="{{ note.x }}"
+                    y="{{ note.y + 6 }}"
+                    text-anchor="middle"
+                    class="note-text">
+
+                    {{ note.note }}
+
+                </text>
+
+            </g>
+
+            {% endfor %}
+        {% endfor %}
+
+    </svg>
+
+    <div id="selected-note">
+
+        Selected Note: None
+
+    </div>
+
+    <script src="{{ url_for('static', filename='fretboard.js') }}"></script>
+
+</body>
+
+</html>
+{% endblock %}

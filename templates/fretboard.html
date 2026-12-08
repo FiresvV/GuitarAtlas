@@ -1,39 +1,138 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block title %}
+Triads | Guitar Atlas
+{% endblock %}
 
-    <title>Guitar Atlas</title>
+{% block content %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='styles.css') }}">
 
-</head>
-
-<body>
-
-    <h1>🎸 Guitar Atlas</h1>
-
-    <h3>Interactive Fretboard v0.4</h3>
+<h3>Fretboard</h3>
 
     <div class="scale-display">
 
         <span class="scale-title">
-            Active Scale:
-        </span>
+
+    {{ selected_root }}
+    {{ selected_scale_type|title }}
+    Scale
+
+</span>
 
         {% for note in scale %}
 
-            <span class="scale-note">
+    <span class="
+        {% if note == triad['root'] %}
+            scale-root
+        {% elif note == triad['third'] %}
+            scale-third
+        {% elif note == triad['fifth'] %}
+            scale-fifth
+        {% else %}
+            scale-note
+        {% endif %}
+    ">
 
-                {{ note }}
+        {{ note }}
 
-            </span>
+    </span>
 
-        {% endfor %}
+{% endfor %}
 
     </div>
 
+    <form class="controls" method="GET">
+
+    <div class="control-group">
+
+        <label for="root">
+            Root
+        </label>
+
+        <select id="root" name="root">
+
+            {% for note in notes %}
+
+            <option
+                value="{{ note }}"
+                {% if note == selected_root %}selected{% endif %}>
+
+                {{ note }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="control-group">
+
+        <label for="scale_type">
+            Scale
+        </label>
+
+        <select
+            id="scale_type"
+            name="scale_type">
+
+            <option
+    value="major"
+    {% if selected_scale_type == "major" %}
+    selected
+    {% endif %}>
+
+    Major
+
+</option>
+
+<option
+    value="minor"
+    {% if selected_scale_type == "minor" %}
+    selected
+    {% endif %}>
+
+    Minor
+
+</option>
+
+        </select>
+
+        <label for="triad_type">
+
+    Triad
+
+</label>
+
+<select
+    id="triad_type"
+    name="triad_type">
+
+    <option value="major">
+        Major
+    </option>
+
+    <option value="minor">
+        Minor
+    </option>
+
+    <option value="diminished">
+        Diminished
+    </option>
+
+</select>
+
+    </div>
+
+    <button type="submit">
+
+        Show Scale
+
+    </button>
+
+</form>
+<div class="fretboard">
     <svg
         width="1200"
         height="550"
@@ -140,11 +239,28 @@
             <g onclick="selectNote('{{ note.note }}')">
 
                 <circle
-                    cx="{{ note.x }}"
-                    cy="{{ note.y }}"
-                    r="20"
-                    class="note-circle"
-                    data-note="{{ note.note }}" />
+    cx="{{ note.x }}"
+    cy="{{ note.y }}"
+    r="20"
+
+    class="note-circle
+
+{% if note.note == triad.root %}
+root-highlight
+
+{% elif note.note == triad.third %}
+third-highlight
+
+{% elif note.note == triad.fifth %}
+fifth-highlight
+
+{% elif note.note in scale %}
+scale-highlight
+
+{% endif %}
+"
+
+    data-note="{{ note.note }}" />
 
                 <text
                     x="{{ note.x }}"
@@ -162,7 +278,7 @@
         {% endfor %}
 
     </svg>
-
+</div>
     <div id="selected-note">
 
         Selected Note: None
@@ -174,3 +290,4 @@
 </body>
 
 </html>
+{% endblock %}

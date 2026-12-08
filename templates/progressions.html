@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}
+Triads | Guitar Atlas
+{% endblock %}
+
+{% block content %}
+
+    <h3>Triad-Chord Progressions</h3>
+
+   
+
+    <form class="controls" method="GET">
+
+        <div class="control-group">
+
+            <label>
+
+                Key
+
+            </label>
+
+            <select name="root">
+
+                {% for note in notes %}
+
+                <option
+                    value="{{ note }}"
+                    {% if note == selected_root %}
+                    selected
+                    {% endif %}>
+
+                    {{ note }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="control-group">
+
+            <label>
+
+                String Set
+
+            </label>
+
+            <select name="string_set">
+
+                <option value="GBE">
+                    G-B-E
+                </option>
+
+                <option value="DGB">
+                    D-G-B
+                </option>
+
+                <option value="ADG">
+                    A-D-G
+                </option>
+
+                <option value="DAE">
+                    D-A-E
+                </option>
+
+            </select>
+
+        </div>
+
+        <button type="submit">
+
+            Show Progression
+
+        </button>
+
+    </form>
+   <h2>
+
+    {{ selected_root }} Major Progression
+
+</h2>
+
+<div class="progression-grid">
+
+    {% for numeral, chord_root, chord_type in progression %}
+
+    <a class="progression-card"
+       href="{{ url_for(
+            'progressions',
+            root=selected_root,
+            string_set=string_set,
+            selected_chord=chord_root,
+            selected_type=chord_type
+       ) }}">
+
+        <div class="roman">
+
+            {{ numeral }}
+
+        </div>
+
+        <div class="chord-name">
+
+            {{ chord_root }}
+
+            {% if chord_type == "minor" %}
+            m
+            {% elif chord_type == "diminished" %}
+            °
+            {% endif %}
+
+        </div>
+
+    </a>
+
+    {% endfor %}
+
+</div>
+
+<h2>
+
+    {{ selected_chord }}
+
+    {% if selected_type == "minor" %}
+    m
+    {% elif selected_type == "diminished" %}
+    °
+    {% endif %}
+
+    Triad
+
+</h2>
+
+<div class="scale-display">
+
+    <span class="scale-root">
+
+        {{ selected_triad['root'] }}
+
+    </span>
+
+    <span class="scale-third">
+
+        {{ selected_triad['third'] }}
+
+    </span>
+
+    <span class="scale-fifth">
+
+        {{ selected_triad['fifth'] }}
+
+    </span>
+
+</div>
+
+
+
+<svg
+        width="100%"
+        height="550"
+        viewBox="0 0 1200 550">
+
+        <!-- Strings -->
+
+        {% for string in range(6) %}
+
+        <line
+            x1="80"
+            y1="{{ 80 + string * 70 }}"
+            x2="1130"
+            y2="{{ 80 + string * 70 }}"
+            class="string-line"
+            stroke-width="{{ 6 - string }}" />
+
+        {% endfor %}
+
+        <!-- Nut -->
+
+        <line
+            x1="80"
+            y1="50"
+            x2="80"
+            y2="430"
+            class="nut-line"/>
+
+        <!-- Frets -->
+
+        {% for fret in range(1,16) %}
+
+        <line
+            x1="{{ 80 + fret * 70 }}"
+            y1="50"
+            x2="{{ 80 + fret * 70 }}"
+            y2="430"
+            class="fret-line"/>
+
+        {% endfor %}
+
+        <!-- Fret Numbers -->
+
+        {% for fret in range(16) %}
+
+        <text
+            x="{{ 80 + fret * 70 }}"
+            y="30"
+            text-anchor="middle"
+            class="fret-number">
+
+            {{ fret }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- String Labels -->
+
+        {% for string in range(6) %}
+
+        <text
+            x="20"
+            y="{{ 87 + string * 70 }}"
+            class="string-label">
+
+            {{ ["E","A","D","G","B","E"][string] }}
+
+        </text>
+
+        {% endfor %}
+
+        <!-- Position Markers -->
+
+        {% for fret in [3,5,7,9,15] %}
+
+        <circle
+            cx="{{ 80 + ((fret - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+        {% endfor %}
+
+        <!-- Double Marker at 12th Fret -->
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="470"
+            r="10"
+            class="fret-marker"/>
+
+
+        <circle
+            cx="{{ 80 + ((12 - 0.5) * 70) }}"
+            cy="500"
+            r="10"
+            class="fret-marker"/>
+
+        <!-- Notes -->
+
+        {% for string in fretboard %}
+            {% for note in string %}
+
+            {% if note.string in allowed_strings %}
+
+            {% set note_key =
+                (note['string'], note['fret'])
+            %}
+            {% set inversion_type =
+                shape_notes.get(note_key)
+            %}
+            
+            <g onclick="selectNote('{{ note.note }}')">
+
+                <circle
+    cx="{{ note.x }}"
+    cy="{{ note.y }}"
+    r="20"
+
+    class="note-circle
+
+{% if inversion_type == 'root' %}
+inversion-root
+{% elif inversion_type == 'first' %}
+inversion-first
+{% elif inversion_type == 'second' %}
+inversion-second
+{% endif %}
+
+{% if note.note == selected_triad['root'] %}
+root-highlight
+{% elif note.note == selected_triad['third'] %}
+third-highlight
+{% elif note.note == selected_triad['fifth'] %}
+fifth-highlight
+{% endif %}
+"
+
+    data-note="{{ note.note }}" />
+
+                <text
+                    x="{{ note.x }}"
+                    y="{{ note.y + 6 }}"
+                    text-anchor="middle"
+                    class="note-text">
+
+                    {{ note.note }}
+
+                </text>
+
+            </g>
+            {% endif %}
+
+
+            {% endfor %}
+        {% endfor %}
+
+    </svg>
+
+</body>
+
+</html>
+{% endblock %}

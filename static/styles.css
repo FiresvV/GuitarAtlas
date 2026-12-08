@@ -138,13 +138,17 @@ svg {
     flex-wrap: wrap;
 }
 
-.scale-title {
+.scale-display {
 
-    font-weight: bold;
+    margin-bottom: 20px;
 
-    font-size: 18px;
+    display: flex;
 
-    color: white;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
 }
 
 .scale-note {
@@ -158,4 +162,386 @@ svg {
     border-radius: 20px;
 
     font-weight: bold;
+}
+.controls {
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.controls label {
+
+    font-weight: bold;
+}
+
+.controls select {
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+
+    border: none;
+
+    background: #334155;
+
+    color: white;
+}
+
+.controls button {
+
+    padding: 8px 16px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #22c55e;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.controls button:hover {
+
+    background: #16a34a;
+}
+
+.scale-highlight {
+
+    fill: #22c55e;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
+
+.root-highlight {
+
+    fill: #ef4444;
+
+    stroke: white;
+
+    stroke-width: 4;
+    filter: brightness(1.15);
+}
+
+.third-highlight {
+
+    fill: #3b82f6;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
+
+.fifth-highlight {
+
+    fill: #facc15;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
+
+.scale-highlight {
+
+    fill: #22c55e;
+
+    stroke: white;
+
+    stroke-width: 3;
+}
+
+.scale-root {
+
+    background: #ef4444;
+
+    color: white;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+}
+
+.scale-third {
+
+    background: #3b82f6;
+
+    color: white;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+}
+
+.scale-fifth {
+
+    background: #facc15;
+
+    color: black;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+}
+
+.nav-tabs {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    margin-bottom: 20px;
+}
+
+.nav-tabs a {
+
+    text-decoration: none;
+
+    color: white;
+
+    background: #334155;
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+}
+
+.nav-tabs a:hover {
+
+    background: #475569;
+}
+.shape-note {
+
+    stroke: white;
+
+    stroke-width: 4px;
+}
+.inversion-root {
+    stroke: white;
+    stroke-width: 4px;
+}
+
+.inversion-first {
+    stroke: purple;
+    stroke-width: 4px;
+}
+
+.inversion-second {
+    stroke: orange;
+    stroke-width: 4px;
+}
+.inversion-root {
+    stroke: #ffffff;
+    stroke-width: 7px;
+}
+
+.inversion-first {
+    stroke: #a855f7;
+    stroke-width: 7px;
+}
+
+.inversion-second {
+    stroke: #f97316;
+    stroke-width: 7px;
+}
+.triad-legend {
+
+    display: flex;
+
+    gap: 30px;
+
+    margin: 15px 0;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+}
+.legend-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: white;
+
+    font-weight: bold;
+
+}
+.legend-circle {
+
+    width: 22px;
+
+    height: 22px;
+
+    border-radius: 50%;
+
+    display: inline-block;
+
+    background: transparent;
+
+}
+.legend-circle.inversion-root {
+
+    border: 4px solid white;
+
+}
+.legend-circle.inversion-first {
+
+    border: 4px solid #d946ef;
+
+}
+.legend-circle.inversion-second {
+
+    border: 4px solid #22d3ee;
+
+}
+.triad-shape-count {
+
+    margin-top: 8px;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: #22c55e;
+
+}
+.progression-grid {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+.progression-card {
+
+    background: #1f2f68;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    min-width: 90px;
+
+    text-align: center;
+
+}
+.roman {
+
+    font-size: 14px;
+
+    color: #22c55e;
+
+    font-weight: bold;
+
+}
+.chord-name {
+
+    font-size: 24px;
+
+    color: white;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+
+}
+.progression-card {
+
+    background: #1f2f68;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    min-width: 90px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    display: block;
+
+    transition: 0.2s;
+
+}
+.progression-card:hover {
+
+    background: #304990;
+
+}
+.progression-section-title {
+
+    margin-top: 20px;
+
+    margin-bottom: 10px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+.progression-grid {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 10px;
+
+    margin-bottom: 20px;
+
+    width: fit-content;
+}
+@media (max-width: 768px) {
+
+    .fretboard {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 20px 0;
+    }
+
+    .progression-grid {
+        flex-direction: column;
+    }
+
+    .triad-grid {
+        flex-direction: column;
+    }
+
 }

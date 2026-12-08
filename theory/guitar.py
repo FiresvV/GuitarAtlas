@@ -22,6 +22,18 @@ TUNING = [
     "E"
 ]
 
+STRING_SETS = {
+
+    "GBE": [3, 4, 5],
+
+    "DGB": [2, 3, 4],
+
+    "ADG": [1, 2, 3],
+
+    "DAE": [0, 1, 2]
+
+}
+
 FRET_COUNT = 15
 
 
